@@ -1,0 +1,17 @@
+from fastapi import FastAPI, HTTPException
+
+from app.db import database_is_ready
+
+app = FastAPI(
+    title="Portfolio API",
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
+    redoc_url=None,
+)
+
+
+@app.get("/api/healthz")
+def healthz() -> dict[str, str]:
+    if not database_is_ready():
+        raise HTTPException(status_code=503, detail="Database is unavailable")
+    return {"status": "ok"}

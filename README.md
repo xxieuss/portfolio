@@ -19,13 +19,20 @@ I want to add a new project through a form, without writing markup or redeployin
 
 ## Run locally
 
-Requires Docker and Node.js 26.
+Requires Docker, Node.js 26 and [uv](https://docs.astral.sh/uv/).
 
 Start the database:
 
 ```bash
 cp .env.example .env
 docker compose up -d
+```
+
+Start the API and open http://localhost:8000/api/docs:
+
+```bash
+cd api
+uv run uvicorn app.main:app --reload
 ```
 
 Start the site and open http://localhost:5173:
@@ -40,14 +47,25 @@ For now Docker Compose starts only the database. The API, the site and the admin
 
 ### Checks
 
-Run in `web/` before opening a pull request:
+The first command in each table fixes what it can, the others only check. CI runs the checks on every pull request.
+
+In `web/`:
 
 | Command | What it does |
 |---|---|
-| `npm run fix` | Fixes lint and formatting problems where possible |
+| `npm run fix` | Fixes lint and formatting problems |
 | `npm run lint` | Checks the code with Oxlint and ESLint |
 | `npm run format:check` | Checks formatting with Prettier |
 | `npm run build` | Checks types and builds the site into `dist/` |
+
+In `api/`:
+
+| Command | What it does |
+|---|---|
+| `uv run ruff check --fix && uv run ruff format` | Fixes lint and formatting problems |
+| `uv run ruff check` | Checks the code |
+| `uv run ruff format --check` | Checks formatting |
+| `uv run pytest` | Runs the tests, no running database needed |
 
 ## Roadmap
 

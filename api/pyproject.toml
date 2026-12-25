@@ -1,0 +1,25 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "API for the portfolio site"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.5",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
