@@ -19,14 +19,35 @@ I want to add a new project through a form, without writing markup or redeployin
 
 ## Run locally
 
-Requires Docker.
+Requires Docker and Node.js 26.
+
+Start the database:
 
 ```bash
 cp .env.example .env
 docker compose up -d
 ```
 
-For now this starts only the database. The API, the site and the admin panel will be added to the same file.
+Start the site and open http://localhost:5173:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+For now Docker Compose starts only the database. The API, the site and the admin panel will be added to the same file.
+
+### Checks
+
+Run in `web/` before opening a pull request:
+
+| Command | What it does |
+|---|---|
+| `npm run fix` | Fixes lint and formatting problems where possible |
+| `npm run lint` | Checks the code with Oxlint and ESLint |
+| `npm run format:check` | Checks formatting with Prettier |
+| `npm run build` | Checks types and builds the site into `dist/` |
 
 ## Roadmap
 
