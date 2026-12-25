@@ -10,3 +10,16 @@ dependencies = [
     "sqlalchemy>=2.1.10",
     "uvicorn>=0.58.0",
 ]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
