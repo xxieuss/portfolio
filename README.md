@@ -72,6 +72,6 @@ In `api/`:
 - [ ] Public site with sample content
 - [ ] API and database
 - [ ] Admin panel
-- [ ] CI: linting, tests, image builds
+- [x] CI: linting, tests, image builds
 - [ ] Server, HTTPS and automated deploys with rollback
 - [ ] Monitoring, alerts and a tested backup restore
