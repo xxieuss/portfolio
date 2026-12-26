@@ -107,6 +107,24 @@ ansible-playbook server.yml
 - the `deploy` user can run Docker but has no sudo
 - the database password is random, created once and kept only in `.env` on the server
 
+### Deploys
+
+Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server and waits until everything is healthy.
+
+To deploy a commit from `main` by hand, for example to a new server:
+
+```bash
+ssh deploy@portfolio deploy <commit>
+```
+
+The `deploy` job needs three repository secrets:
+
+| Secret | What it is |
+|---|---|
+| `DEPLOY_HOST` | IP address of the server |
+| `DEPLOY_KNOWN_HOSTS` | Lines about the server from `~/.ssh/known_hosts` |
+| `DEPLOY_SSH_KEY` | Private half of `infra/github-actions.pub` |
+
 ## Roadmap
 
 - [ ] Public site with sample content
