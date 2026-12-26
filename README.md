@@ -109,13 +109,19 @@ ansible-playbook server.yml
 
 ### Deploys
 
-Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server and waits until everything is healthy.
-
-To deploy a commit from `main` by hand, for example to a new server:
+Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server. The script waits until everything is healthy and the site answers. If that does not happen, it brings back the previous version and the `deploy` job fails. The logs of the failed version stay on the server:
 
 ```bash
-ssh deploy@portfolio deploy <commit>
+ssh deploy@portfolio cat failed-deploy.log
 ```
+
+You can also switch versions by hand. The choice holds until the next merge:
+
+| Command | What it deploys |
+|---|---|
+| `ssh deploy@portfolio deploy HEAD~1` | One version back |
+| `ssh deploy@portfolio deploy <commit>` | Any commit from `main` |
+| `ssh deploy@portfolio deploy origin/main` | The latest version again |
 
 The `deploy` job needs three repository secrets:
 

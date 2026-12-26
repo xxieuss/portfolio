@@ -17,6 +17,7 @@
     - name: Install packages
       ansible.builtin.apt:
         name:
+          - curl
           - docker-compose-v2
           - docker.io
           - git
