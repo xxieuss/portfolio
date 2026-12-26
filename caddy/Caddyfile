@@ -1,0 +1,15 @@
+kondriuk.me {
+	encode
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
+}
+
+www.kondriuk.me {
+	redir https://kondriuk.me{uri} permanent
+}
