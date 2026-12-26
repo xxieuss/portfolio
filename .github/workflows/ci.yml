@@ -53,5 +53,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: docker build web
-      - run: docker build api
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait
+      - if: failure()
+        run: docker compose logs
