@@ -79,6 +79,33 @@ In `api/`:
 | `uv run ruff format --check` | Checks formatting |
 | `uv run pytest` | Runs the tests, no running database needed |
 
+## Server
+
+One Ubuntu 24.04 server, set up with Ansible from `infra/`. Requires Ansible and a new server that lets root in with your SSH key, `~/.ssh/id_ed25519`.
+
+Add the server to `~/.ssh/config`, so that its address stays out of the repository:
+
+```
+Host portfolio
+  HostName <server IP>
+  User anna
+```
+
+Then run:
+
+```bash
+cd infra
+ansible-playbook bootstrap.yml
+ansible-playbook server.yml
+```
+
+`bootstrap.yml` creates the admin user and runs once per server. `server.yml` does the rest and is safe to run again at any time:
+
+- SSH accepts only keys and never lets root in
+- the firewall opens only SSH, HTTP and HTTPS
+- security updates install every night
+- the `deploy` user can run Docker but has no sudo
+
 ## Roadmap
 
 - [ ] Public site with sample content
