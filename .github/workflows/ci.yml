@@ -84,3 +84,26 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ghcr.io/${{ github.repository }}-${{ matrix.service }}:${{ github.sha }}
+          
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy
+    environment:
+      name: production
+      url: https://kondriuk.me
+    steps:
+      - name: Deploy this commit
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh "deploy@$HOST" "$GITHUB_SHA"
+      - name: Check the site from outside
+        run: curl --fail --silent --show-error --retry 5 https://kondriuk.me/api/healthz
