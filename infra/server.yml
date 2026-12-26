@@ -19,6 +19,7 @@
         name:
           - docker-compose-v2
           - docker.io
+          - git
           - ufw
           - unattended-upgrades
         update_cache: true
@@ -65,18 +66,33 @@
         user: deploy
         key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
         
-    - name: Create the folder for the site
-      ansible.builtin.file:
-        path: /home/deploy/portfolio
-        state: directory
-        owner: deploy
-        group: deploy
-        mode: "0750"
+    - name: Install the deploy script
+      ansible.builtin.copy:
+        src: deploy.sh
+        dest: /usr/local/bin/deploy
+        mode: "0755"
+
+    - name: Let GitHub Actions run the deploy script and nothing else
+      ansible.posix.authorized_key:
+        user: deploy
+        key: "{{ lookup('ansible.builtin.file', 'github-actions.pub') }}"
+        key_options: restrict,command="/usr/local/bin/deploy"
+
+    - name: Clone the repository
+      ansible.builtin.git:
+        repo: https://github.com/xxieuss/portfolio.git
+        dest: /home/deploy/portfolio
+        version: main
+        update: false
+      become: true
+      become_user: deploy
 
     - name: Create .env with a random database password, only once
       ansible.builtin.copy:
         dest: /home/deploy/portfolio/.env
         content: |
+          COMPOSE_FILE=compose.prod.yaml
+          TAG=
           POSTGRES_USER=portfolio
           POSTGRES_PASSWORD={{ lookup('ansible.builtin.password', '/dev/null', length=40, chars=['ascii_letters', 'digits']) }}
           POSTGRES_DB=portfolio
