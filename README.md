@@ -19,23 +19,37 @@ I want to add a new project through a form, without writing markup or redeployin
 
 ## Run locally
 
-Requires Docker, Node.js 26 and [uv](https://docs.astral.sh/uv/).
-
-Start the database:
+Requires Docker.
 
 ```bash
 cp .env.example .env
-docker compose up -d
+docker compose up -d --build --wait
 ```
 
-Start the API and open http://localhost:8000/api/docs:
+- Site: http://localhost:8080
+- API docs: http://localhost:8000/api/docs
+
+`docker compose down` stops everything and keeps the data.
+
+### Development
+
+Requires Node.js 26 and [uv](https://docs.astral.sh/uv/). Only the database runs in Docker, the site and the API run on your machine and reload after every change.
+
+Stop their containers and start the database:
+
+```bash
+docker compose stop web api
+docker compose up -d --wait db
+```
+
+API, http://localhost:8000/api/docs:
 
 ```bash
 cd api
 uv run uvicorn app.main:app --reload
 ```
 
-Start the site and open http://localhost:5173:
+Site, http://localhost:5173:
 
 ```bash
 cd web
@@ -43,11 +57,9 @@ npm ci
 npm run dev
 ```
 
-For now Docker Compose starts only the database. The API, the site and the admin panel will be added to the same file.
-
 ### Checks
 
-The first command in each table fixes what it can, the others only check. CI runs the checks on every pull request.
+CI runs these checks on every pull request and starts the whole stack. The first command in each table fixes what it can, the others only check.
 
 In `web/`:
 
