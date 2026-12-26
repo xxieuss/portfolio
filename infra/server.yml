@@ -64,6 +64,27 @@
       ansible.posix.authorized_key:
         user: deploy
         key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
+        
+    - name: Create the folder for the site
+      ansible.builtin.file:
+        path: /home/deploy/portfolio
+        state: directory
+        owner: deploy
+        group: deploy
+        mode: "0750"
+
+    - name: Create .env with a random database password, only once
+      ansible.builtin.copy:
+        dest: /home/deploy/portfolio/.env
+        content: |
+          POSTGRES_USER=portfolio
+          POSTGRES_PASSWORD={{ lookup('ansible.builtin.password', '/dev/null', length=40, chars=['ascii_letters', 'digits']) }}
+          POSTGRES_DB=portfolio
+        owner: deploy
+        group: deploy
+        mode: "0600"
+        force: false
+      no_log: true
 
     - name: Check whether the updates need a reboot
       ansible.builtin.stat:

@@ -105,6 +105,7 @@ ansible-playbook server.yml
 - the firewall opens only SSH, HTTP and HTTPS
 - security updates install every night
 - the `deploy` user can run Docker but has no sudo
+- the database password is random, created once and kept only in `.env` on the server
 
 ## Roadmap
 
