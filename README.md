@@ -107,6 +107,16 @@ ansible-playbook server.yml
 - the `deploy` user can run Docker but has no sudo
 - the database password is random, created once and kept only in `.env` on the server
 
+### Cloudflare
+
+The domain uses Cloudflare for DNS, and both records, `@` and `www`, go through its proxy. Three settings matter:
+
+| Setting | Value | Why |
+|---|---|---|
+| SSL/TLS encryption mode | Full (strict) | Cloudflare checks the certificate that Caddy gets from Let's Encrypt |
+| Always Use HTTPS | Off | Let's Encrypt renews this certificate over plain HTTP. Caddy redirects visitors to HTTPS itself |
+| Bot Fight Mode | Off | The deploy and uptime checks are bots too |
+
 ### Deploys
 
 Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server. The script waits until everything is healthy and the site answers. If that does not happen, it brings back the previous version and the `deploy` job fails. The logs of the failed version stay on the server:
