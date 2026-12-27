@@ -131,11 +131,21 @@ The `deploy` job needs three repository secrets:
 | `DEPLOY_KNOWN_HOSTS` | Lines about the server from `~/.ssh/known_hosts` |
 | `DEPLOY_SSH_KEY` | Private half of `infra/github-actions.pub` |
 
+### Uptime
+
+Every minute the server opens its own site at the public address, both the page and `/api/healthz`, and reports to [healthchecks.io](https://healthchecks.io). After five minutes without reports healthchecks.io writes to Telegram, so a dead server does not go unnoticed.
+
+The ping URL is a secret and is kept only in `.env` on the server:
+
+```bash
+ssh deploy@portfolio 'echo "PING_URL=<ping URL>" >> portfolio/.env'
+```
+
 ## Roadmap
 
 - [ ] Public site with sample content
 - [ ] API and database
 - [ ] Admin panel
 - [x] CI: linting, tests, image builds
-- [ ] Server, HTTPS and automated deploys with rollback
+- [x] Server, HTTPS and automated deploys with rollback
 - [ ] Monitoring, alerts and a tested backup restore
