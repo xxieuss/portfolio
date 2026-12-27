@@ -11,5 +11,9 @@
     "projects": "Work",
     "contact": "Contact",
     "hello": "Say hello"
+  },
+  "hero": {
+    "title": "Introduction",
+    "work": "See my work"
   }
 }

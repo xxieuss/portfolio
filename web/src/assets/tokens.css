@@ -18,7 +18,7 @@
   --sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
 
   /* font sizes */
-  --t-giant: min(280px, 29vw);
+  --t-giant: min(280px, 27.35vw);
   --t-section: 112px;
   --t-card: 40px;
   --t-text: 18px;
@@ -48,9 +48,9 @@
 /* phones */
 @media (max-width: 760px) {
   :root {
-    --t-giant: 104px;
+    --t-giant: min(120px, 26.67vw);
     --t-section: 56px;
-    --t-card: 32px;
+    --t-card: min(32px, 8vw);
     --t-text: 16px;
     --s-section: 96px;
   }
