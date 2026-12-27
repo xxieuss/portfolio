@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "pai",
+    "title": "Pai",
+    "summary": "A portfolio tracker that shows Ukrainian investors their real return after taxes and inflation.",
+    "status": "Winner, SoftServe Project Garage 2026",
+    "roles": ["Idea", "DevOps", "Front-end"],
+    "featured": true,
+    "cover": null
+  },
+  {
+    "slug": "fablefern",
+    "title": "Fablefern",
+    "summary": "A cozy multiplayer Roblox game about life on your own fairytale farm.",
+    "status": "Early development",
+    "roles": ["Idea", "Game design", "UI/UX", "3D"],
+    "featured": true,
+    "cover": null
+  },
+  {
+    "slug": "student-portal",
+    "title": "Student portal",
+    "summary": "A portal for university applicants and students.",
+    "status": "Starts January 2027",
+    "roles": ["DevOps"],
+    "featured": true,
+    "cover": null
+  }
+]
