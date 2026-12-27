@@ -1,7 +1,19 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { getSettings } from '@/api'
+import type { Settings } from '@/types'
+
+const settings = ref<Settings>()
+
+onMounted(async () => {
+  settings.value = await getSettings()
+})
+</script>
+
 <template>
-  <main class="page">
-    <h1>Anna Kondriuk</h1>
-    <p>DevOps engineer &amp; front-end developer</p>
+  <main v-if="settings" class="page">
+    <h1>{{ settings.profile.name }}</h1>
+    <p>{{ settings.profile.role }}</p>
   </main>
 </template>
 

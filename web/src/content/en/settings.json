@@ -1,0 +1,54 @@
+{
+  "profile": {
+    "name": "Anna Kondriuk",
+    "role": "DevOps engineer & front-end developer",
+    "tagline": "I build the interface and everything it runs on.",
+    "path": [
+      {
+        "title": "Front-end",
+        "text": "I started with commercial landing pages, designed and coded for real clients."
+      },
+      {
+        "title": "DevOps",
+        "text": "Now I run CI/CD, servers and monitoring for the products I help build."
+      },
+      {
+        "title": "Astroinformatics",
+        "text": "Next: finding binary black holes in the flicker of quasars."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "title": "DevOps",
+      "text": "Pipelines, servers, monitoring and backups. I like it when deploys are boring.",
+      "link": null
+    },
+    {
+      "title": "Front-end",
+      "text": "Vue, JavaScript and layouts that match the design to the pixel.",
+      "link": null
+    },
+    {
+      "title": "UI/UX",
+      "text": "Interfaces for the web and for games, designed in Figma.",
+      "link": null
+    },
+    {
+      "title": "Game design",
+      "text": "Mechanics, economy and mood for a cozy multiplayer game.",
+      "link": { "title": "See Fablefern", "url": "#fablefern" }
+    },
+    {
+      "title": "3D",
+      "text": "Creatures, props and small worlds in Blender.",
+      "link": null
+    },
+    {
+      "title": "Astroinformatics",
+      "text": "Searching for periodic signals in noisy light curves.",
+      "link": { "title": "Coming in 2027", "url": null }
+    }
+  ],
+  "links": [{ "title": "GitHub", "url": "https://github.com/xxieuss" }]
+}
