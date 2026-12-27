@@ -1,0 +1,47 @@
+.glass {
+  border: 1px solid var(--line-glass);
+  border-radius: var(--r-panel);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 var(--s-24);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--dur) var(--ease);
+}
+
+.btn-white {
+  background: var(--text);
+  color: var(--ink);
+}
+
+.btn-white:hover {
+  background: var(--panel);
+}
+
+.round {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.round:hover {
+  background: var(--text);
+  color: var(--ink);
+}

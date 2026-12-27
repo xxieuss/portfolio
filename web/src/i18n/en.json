@@ -1,0 +1,15 @@
+{
+  "label": "EN",
+  "language": "Language",
+  "menu": {
+    "title": "Menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "toTop": "Anna Kondriuk, to the top",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Work",
+    "contact": "Contact",
+    "hello": "Say hello"
+  }
+}
