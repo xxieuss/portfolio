@@ -1,3 +1,13 @@
+.wrap {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.t-card {
+  font: 800 var(--t-card) / 0.95 var(--head);
+  text-transform: uppercase;
+}
+
 .glass {
   border: 1px solid var(--line-glass);
   border-radius: var(--r-panel);
@@ -16,7 +26,9 @@
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background var(--dur) var(--ease);
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .btn-white {
@@ -26,6 +38,14 @@
 
 .btn-white:hover {
   background: var(--panel);
+}
+
+.btn-line {
+  border: 1px solid var(--line-glass);
+}
+
+.btn-line:hover {
+  border-color: var(--text);
 }
 
 .round {
