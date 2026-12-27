@@ -79,6 +79,12 @@ In `api/`:
 | `uv run ruff format --check` | Checks formatting |
 | `uv run pytest` | Runs the tests, no running database needed |
 
+[gitleaks](https://github.com/gitleaks/gitleaks) looks for passwords and keys before every commit, and CI scans the whole history. Install it and turn the hook on once after cloning:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Server
 
 One Ubuntu 24.04 server, set up with Ansible from `infra/`. Requires Ansible and a new server that lets root in with your SSH key, `~/.ssh/id_ed25519`.
