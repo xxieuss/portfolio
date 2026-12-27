@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stops a commit that contains a password or a key.
+exec gitleaks git --pre-commit --staged --redact --verbose
