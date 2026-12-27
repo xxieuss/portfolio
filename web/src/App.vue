@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { getSettings } from '@/api'
 import type { Settings } from '@/types'
+import SiteMenu from '@/components/SiteMenu.vue'
 
 const settings = ref<Settings>()
 
@@ -11,6 +12,7 @@ onMounted(async () => {
 </script>
 
 <template>
+  <SiteMenu />
   <main v-if="settings" class="page">
     <h1>{{ settings.profile.name }}</h1>
     <p>{{ settings.profile.role }}</p>

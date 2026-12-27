@@ -1,6 +1,7 @@
 @import '@fontsource-variable/manrope';
 @import '@fontsource-variable/sofia-sans-extra-condensed';
 @import './tokens.css';
+@import './ui.css';
 
 *,
 *::before,
@@ -62,8 +63,25 @@ img {
   color: var(--bg);
 }
 
+html {
+  scroll-padding-top: 112px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
