@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+
+  /* colors */
+  --bg: #000;
+  --surface-1: #0a0a0a;
+  --surface-2: #131313;
+  --glass: rgb(255 255 255 / 0.06);
+  --line: #262626;
+  --line-glass: rgb(255 255 255 / 0.14);
+  --text: #fff;
+  --muted: #a3a3a3;
+  --panel: #dbdbdb;
+  --ink: #0a0a0a;
+
+  /* fonts */
+  --head: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', Impact, sans-serif;
+  --sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* font sizes */
+  --t-giant: min(280px, 29vw);
+  --t-section: 112px;
+  --t-card: 40px;
+  --t-text: 18px;
+  --t-cap: 14px;
+
+  /* spacing */
+  --s-8: 8px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-40: 40px;
+  --s-64: 64px;
+  --s-96: 96px;
+  --s-section: 160px;
+
+  /* radii */
+  --r-small: 16px;
+  --r-card: 24px;
+  --r-panel: 40px;
+  --r-pill: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 500ms;
+  --dur-slide: 700ms;
+}
+
+/* phones */
+@media (max-width: 760px) {
+  :root {
+    --t-giant: 104px;
+    --t-section: 56px;
+    --t-card: 32px;
+    --t-text: 16px;
+    --s-section: 96px;
+  }
+}
