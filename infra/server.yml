@@ -17,6 +17,7 @@
     - name: Install packages
       ansible.builtin.apt:
         name:
+          - cron
           - curl
           - docker-compose-v2
           - docker.io
@@ -102,6 +103,15 @@
         mode: "0600"
         force: false
       no_log: true
+
+    - name: Check the site every minute and report to healthchecks.io
+      ansible.builtin.cron:
+        name: uptime
+        user: deploy
+        job: >-
+          . ~/portfolio/.env &&
+          curl -fsS -m 10 --fail-early https://kondriuk.me https://kondriuk.me/api/healthz > /dev/null &&
+          curl -fsS -m 10 --retry 3 "$PING_URL" > /dev/null
 
     - name: Check whether the updates need a reboot
       ansible.builtin.stat:
