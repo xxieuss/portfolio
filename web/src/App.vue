@@ -4,6 +4,7 @@ import { getSettings } from '@/api'
 import HeroSection from '@/components/HeroSection.vue'
 import SiteMenu from '@/components/SiteMenu.vue'
 import type { Settings } from '@/types'
+import AboutSection from '@/components/AboutSection.vue'
 
 const settings = ref<Settings>()
 
@@ -16,5 +17,6 @@ onMounted(async () => {
   <SiteMenu />
   <main v-if="settings">
     <HeroSection :settings="settings" />
+    <AboutSection :path="settings.profile.path" />
   </main>
 </template>

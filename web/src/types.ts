@@ -13,6 +13,7 @@ export interface Link {
 export interface Chapter {
   title: string
   text: string
+  now?: boolean
 }
 
 export interface Skill {
