@@ -15,5 +15,15 @@
   "hero": {
     "title": "Introduction",
     "work": "See my work"
+  },
+  "about": {
+    "know": "Know",
+    "title": "About",
+    "me": "Me",
+    "path": "My path",
+    "previous": "Previous",
+    "play": "Play",
+    "pause": "Pause",
+    "next": "Next"
   }
 }

@@ -10,7 +10,8 @@
       },
       {
         "title": "DevOps",
-        "text": "Now I run CI/CD, servers and monitoring for the products I help build."
+        "text": "Now I run CI/CD, servers and monitoring for the products I help build.",
+        "now": true
       },
       {
         "title": "Astroinformatics",
