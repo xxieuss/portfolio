@@ -49,7 +49,7 @@
 @media (max-width: 760px) {
   :root {
     --t-giant: min(120px, 26.67vw);
-    --t-section: 56px;
+    --t-section: min(56px, 14.36vw);
     --t-card: min(32px, 8vw);
     --t-text: 16px;
     --s-section: 96px;

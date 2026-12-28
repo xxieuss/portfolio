@@ -21,31 +21,43 @@
   },
   "skills": [
     {
+      "icon": "server",
       "title": "DevOps",
       "text": "Pipelines, servers, monitoring and backups. I like it when deploys are boring.",
-      "link": null
+      "link": {
+        "title": "See how this site runs",
+        "url": "https://github.com/xxieuss/portfolio/actions"
+      }
     },
     {
+      "icon": "code",
       "title": "Front-end",
       "text": "Vue, JavaScript and layouts that match the design to the pixel.",
-      "link": null
+      "link": {
+        "title": "See the code of this site",
+        "url": "https://github.com/xxieuss/portfolio/tree/main/web"
+      }
     },
     {
+      "icon": "pen",
       "title": "UI/UX",
       "text": "Interfaces for the web and for games, designed in Figma.",
       "link": null
     },
     {
+      "icon": "gamepad",
       "title": "Game design",
       "text": "Mechanics, economy and mood for a cozy multiplayer game.",
       "link": { "title": "See Fablefern", "url": "#fablefern" }
     },
     {
+      "icon": "cube",
       "title": "3D",
       "text": "Creatures, props and small worlds in Blender.",
       "link": null
     },
     {
+      "icon": "orbit",
       "title": "Astroinformatics",
       "text": "Searching for periodic signals in noisy light curves.",
       "link": { "title": "Coming in 2027", "url": null }

@@ -25,5 +25,9 @@
     "play": "Play",
     "pause": "Pause",
     "next": "Next"
+  },
+  "skills": {
+    "crossed": "One",
+    "title": "six things I do."
   }
 }

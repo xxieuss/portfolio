@@ -17,6 +17,7 @@ export interface Chapter {
 }
 
 export interface Skill {
+  icon: string
   title: string
   text: string
   link: Link | null
