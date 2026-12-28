@@ -3,6 +3,11 @@
   margin-inline: auto;
 }
 
+.t-section {
+  font: 900 var(--t-section) / 0.9 var(--head);
+  text-transform: uppercase;
+}
+
 .t-card {
   font: 800 var(--t-card) / 0.95 var(--head);
   text-transform: uppercase;
