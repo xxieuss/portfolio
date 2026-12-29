@@ -5,7 +5,7 @@ import type { Settings } from '@/types'
 
 const { settings } = defineProps<{ settings: Settings }>()
 
-const link = computed(() => settings.links[0])
+const github = computed(() => settings.links.find((link) => link.title === 'GitHub'))
 </script>
 
 <template>
@@ -32,7 +32,7 @@ const link = computed(() => settings.links[0])
       </div>
       <div class="actions">
         <a class="btn btn-white" href="#projects">{{ t.hero.work }}</a>
-        <a v-if="link?.url" class="btn btn-line" :href="link.url">{{ link.title }}</a>
+        <a v-if="github?.url" class="btn btn-line" :href="github.url">{{ github.title }}</a>
       </div>
     </div>
   </section>

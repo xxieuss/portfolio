@@ -63,5 +63,10 @@
       "link": { "title": "Coming in 2027", "url": null }
     }
   ],
-  "links": [{ "title": "GitHub", "url": "https://github.com/xxieuss" }]
+  "links": [
+    { "title": "Email", "url": "mailto:hello@kondriuk.me" },
+    { "title": "GitHub", "url": "https://github.com/xxieuss" },
+    { "title": "LinkedIn", "url": "https://www.linkedin.com/in/anna-kondriuk/" },
+    { "title": "Telegram", "url": "https://t.me/lvnarzz" }
+  ]
 }
