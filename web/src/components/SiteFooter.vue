@@ -4,7 +4,7 @@ defineProps<{ name: string }>()
 
 <template>
   <footer>
-    <img class="waves" src="@/assets/waves.svg" alt="" />
+    <img class="waves" src="@/assets/waves.svg" alt="" width="1440" height="320" />
     <p>{{ name }}</p>
   </footer>
 </template>

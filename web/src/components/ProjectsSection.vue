@@ -23,7 +23,6 @@ function fill(index: number) {
 }
 
 onMounted(() => {
-  update()
   window.addEventListener('scroll', update, { passive: true })
   window.addEventListener('resize', update)
 })
