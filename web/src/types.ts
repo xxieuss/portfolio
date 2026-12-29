@@ -1,5 +1,5 @@
 export interface Image {
-  src: string
+  src: string | null
   alt: string
   width: number
   height: number
@@ -8,6 +8,11 @@ export interface Image {
 export interface Link {
   title: string
   url: string | null // null: only the title is shown
+}
+
+export interface Label {
+  icon: string
+  title: string
 }
 
 export interface Chapter {
@@ -38,8 +43,9 @@ export interface Project {
   slug: string
   title: string
   summary: string
-  status: string
-  roles: string[]
+  status: Label
+  roles: Label[]
   featured: boolean
+  frame: string
   cover: Image | null
 }

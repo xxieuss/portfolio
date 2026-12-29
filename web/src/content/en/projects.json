@@ -3,27 +3,44 @@
     "slug": "pai",
     "title": "Pai",
     "summary": "A portfolio tracker that shows Ukrainian investors their real return after taxes and inflation.",
-    "status": "Winner, SoftServe Project Garage 2026",
-    "roles": ["Idea", "DevOps", "Front-end"],
+    "status": { "icon": "trophy", "title": "Winner, SoftServe Project Garage 2026" },
+    "roles": [
+      { "icon": "idea", "title": "Idea" },
+      { "icon": "server", "title": "DevOps" },
+      { "icon": "code", "title": "Front-end" }
+    ],
     "featured": true,
-    "cover": null
+    "frame": "window",
+    "cover": { "src": null, "alt": "Screenshot: Pai dashboard", "width": 1600, "height": 920 }
   },
   {
     "slug": "fablefern",
     "title": "Fablefern",
     "summary": "A cozy multiplayer Roblox game about life on your own fairytale farm.",
-    "status": "Early development",
-    "roles": ["Idea", "Game design", "UI/UX", "3D"],
+    "status": { "icon": "sprout", "title": "Early development" },
+    "roles": [
+      { "icon": "idea", "title": "Idea" },
+      { "icon": "gamepad", "title": "Game design" },
+      { "icon": "pen", "title": "UI/UX" },
+      { "icon": "cube", "title": "3D" }
+    ],
     "featured": true,
-    "cover": null
+    "frame": "lens",
+    "cover": { "src": null, "alt": "Render: Fablefern farm", "width": 1200, "height": 1200 }
   },
   {
     "slug": "student-portal",
     "title": "Student portal",
     "summary": "A portal for university applicants and students.",
-    "status": "Starts January 2027",
-    "roles": ["DevOps"],
+    "status": { "icon": "calendar", "title": "Starts January 2027" },
+    "roles": [{ "icon": "server", "title": "DevOps" }],
     "featured": true,
-    "cover": null
+    "frame": "board",
+    "cover": {
+      "src": null,
+      "alt": "Diagram: portal infrastructure",
+      "width": 1440,
+      "height": 1280
+    }
   }
 ]

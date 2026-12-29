@@ -29,5 +29,10 @@
   "skills": {
     "crossed": "One",
     "title": "six things I do."
+  },
+  "projects": {
+    "title": "Main projects",
+    "choose": "Choose a project",
+    "role": "My role"
   }
 }
