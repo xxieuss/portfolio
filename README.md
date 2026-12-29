@@ -2,7 +2,9 @@
 
 My personal site, built as a real product: a public page, an admin panel, an API and the infrastructure to run them.
 
-> **Status:** design stage. The code is being added step by step.
+**Live site: [kondriuk.me](https://kondriuk.me)**
+
+> **Status:** the public site is live. The content API and the admin panel come next.
 
 ## Why it's more than a static page
 
@@ -159,7 +161,7 @@ ssh deploy@portfolio 'echo "PING_URL=<ping URL>" >> portfolio/.env'
 
 ## Roadmap
 
-- [ ] Public site with sample content
+- [x] Public site with sample content
 - [ ] API and database
 - [ ] Admin panel
 - [x] CI: linting, tests, image builds
