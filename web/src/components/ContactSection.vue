@@ -28,7 +28,7 @@ onMounted(() => {
     <div class="wrap">
       <div ref="hello" class="hello" :class="{ seen }">
         <h2 id="contact-title">{{ t.contact.title }}</h2>
-        <img class="ball" src="@/assets/ball.svg" alt="" />
+        <img class="ball" src="@/assets/ball.svg" alt="" width="400" height="400" />
       </div>
       <ul class="links glass">
         <template v-for="link in links" :key="link.title">

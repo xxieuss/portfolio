@@ -10,14 +10,19 @@ const github = computed(() => settings.links.find((link) => link.title === 'GitH
 
 <template>
   <section id="top" class="hero" :aria-label="t.hero.title">
-    <img class="waves" src="@/assets/waves.svg" alt="" />
+    <img class="waves" src="@/assets/waves.svg" alt="" width="1440" height="320" />
 
     <div class="scene">
       <div class="word" aria-hidden="true">
         KONDRIUK
         <picture>
-          <source media="(max-width: 760px)" srcset="@/assets/ring-phone.avif" />
-          <img class="ring" src="@/assets/ring.avif" alt="" />
+          <source
+            media="(max-width: 760px)"
+            srcset="@/assets/ring-phone.avif"
+            width="1520"
+            height="1280"
+          />
+          <img class="ring" src="@/assets/ring.avif" alt="" width="3840" height="1800" />
         </picture>
       </div>
     </div>
