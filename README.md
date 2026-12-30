@@ -31,7 +31,7 @@ docker compose up -d --build --wait
 - Site: http://localhost:8080
 - API docs: http://localhost:8000/api/docs
 
-`docker compose down` stops everything and keeps the data.
+The first start fills the empty database with the content from `api/app/content/`. `docker compose down` stops everything and keeps the data.
 
 ### Development
 
@@ -49,6 +49,7 @@ API, http://localhost:8000/api/docs:
 ```bash
 cd api
 uv run alembic upgrade head
+uv run python -m app.seed
 uv run uvicorn app.main:app --reload
 ```
 
@@ -156,6 +157,12 @@ You can also switch versions by hand. The database stays as it is, and the choic
 | `ssh deploy@portfolio deploy HEAD~1` | One version back |
 | `ssh deploy@portfolio deploy <commit>` | Any commit from `main` |
 | `ssh deploy@portfolio deploy origin/main` | The latest version again |
+
+The database of a new server is empty. Fill it once, after the first deploy. The command changes nothing if there is content already:
+
+```bash
+ssh deploy@portfolio 'cd portfolio && docker compose exec -T api python -m app.seed'
+```
 
 The `deploy` job needs three repository secrets:
 
