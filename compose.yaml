@@ -9,14 +9,24 @@ services:
       timeout: 5s
       retries: 3
 
-  api:
+  migrate:
     build: api
+    command: alembic upgrade head
     env_file: .env
     environment:
       POSTGRES_HOST: db
     depends_on:
       db:
         condition: service_healthy
+
+  api:
+    build: api
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:

@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "API for the portfolio site"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.5",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
@@ -23,3 +24,14 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
+
+[tool.alembic]
+script_location = "migrations"
+prepend_sys_path = ["."]
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d_%%(slug)s"
+
+[[tool.alembic.post_write_hooks]]
+name = "format"
+type = "module"
+module = "ruff"
+options = "format REVISION_SCRIPT_FILENAME"
