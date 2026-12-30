@@ -48,6 +48,7 @@ API, http://localhost:8000/api/docs:
 
 ```bash
 cd api
+uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
@@ -58,6 +59,21 @@ cd web
 npm ci
 npm run dev
 ```
+
+### Migrations
+
+The tables are described in `api/app/models.py` and drawn in [docs/database.svg](docs/database.svg). Every change to the models needs an Alembic migration. With the database running, in `api/`:
+
+| Command | What it does |
+|---|---|
+| `uv run alembic revision --autogenerate -m "<what changes>"` | Writes a migration from the changes in the models |
+| `uv run alembic upgrade head` | Applies new migrations |
+| `uv run alembic downgrade -1` | Undoes the last one |
+| `uv run alembic check` | Checks that the migrations match the models, CI does it too |
+
+Read a new migration before committing it. Alembic takes a renamed column for a deleted one and a new one, and does not notice a changed condition of a check or an index.
+
+On the server migrations only go forward, and the previous version is still working while they run. So a migration has to suit both versions: it only adds, and what is no longer needed goes away in a later release. A migration that has run on the server is never edited or deleted, the next one corrects it.
 
 ### Checks
 
@@ -127,13 +143,13 @@ The domain uses Cloudflare for DNS, and both records, `@` and `www`, go through 
 
 ### Deploys
 
-Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server. The script waits until everything is healthy and the site answers. If that does not happen, it brings back the previous version and the `deploy` job fails. The logs of the failed version stay on the server:
+Every merge to `main` goes to production on its own: CI publishes the images, then runs `infra/deploy.sh` on the server. The script applies new migrations while the old version is still working, starts the new one and waits until everything is healthy and the site answers. If any of this fails, it brings back the previous version and the `deploy` job fails. The log stays on the server:
 
 ```bash
-ssh deploy@portfolio cat failed-deploy.log
+ssh deploy@portfolio cat deploy.log
 ```
 
-You can also switch versions by hand. The choice holds until the next merge:
+You can also switch versions by hand. The database stays as it is, and the choice holds until the next merge:
 
 | Command | What it deploys |
 |---|---|

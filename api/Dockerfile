@@ -9,6 +9,8 @@ FROM python:3.14-slim
 RUN useradd --system --no-create-home app
 WORKDIR /app
 COPY --from=build /app/.venv .venv
+COPY pyproject.toml ./
+COPY migrations migrations
 COPY app app
 ENV PATH="/app/.venv/bin:$PATH"
 USER app
