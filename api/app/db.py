@@ -1,7 +1,11 @@
 import logging
+from collections.abc import Iterator
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from app.config import settings
 
@@ -12,6 +16,14 @@ engine = create_engine(
     pool_pre_ping=True,
     connect_args={"connect_timeout": 2},
 )
+
+
+def get_session() -> Iterator[Session]:
+    with Session(engine) as session:
+        yield session
+
+
+DbSession = Annotated[Session, Depends(get_session)]
 
 
 def database_is_ready() -> bool:

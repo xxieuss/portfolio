@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 
+from app import public
 from app.db import database_is_ready
 
 app = FastAPI(
@@ -8,6 +9,7 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     redoc_url=None,
 )
+app.include_router(public.router)
 
 
 @app.get("/api/healthz")
