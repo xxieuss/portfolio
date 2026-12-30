@@ -95,7 +95,7 @@ In `api/`:
 | `uv run ruff check --fix && uv run ruff format` | Fixes lint and formatting problems |
 | `uv run ruff check` | Checks the code |
 | `uv run ruff format --check` | Checks formatting |
-| `uv run pytest` | Runs the tests, no running database needed |
+| `uv run pytest` | Runs the tests in a separate database, PostgreSQL has to be running |
 
 [gitleaks](https://github.com/gitleaks/gitleaks) looks for passwords and keys before every commit, and CI scans the whole history. Install it and turn the hook on once after cloning:
 

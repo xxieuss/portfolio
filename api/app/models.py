@@ -13,7 +13,7 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 Texts = dict[str, str]
 Json = dict[str, Any]
@@ -84,6 +84,13 @@ class Project(Base):
     draft: Mapped[Json | None]
     published_at: Mapped[datetime | None]
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+    cover: Mapped[Image | None] = relationship(lazy="joined")
+    images: Mapped[list[Image]] = relationship(
+        secondary="project_images", order_by="ProjectImage.position", lazy="selectin"
+    )
+    tags: Mapped[list[Tag]] = relationship(
+        secondary="project_tags", order_by="Tag.position", lazy="selectin"
+    )
 
 
 class ProjectImage(Base):
@@ -127,6 +134,7 @@ class Certificate(Base):
     url: Mapped[str | None]
     image_id: Mapped[int | None] = mapped_column(ForeignKey("images.id"))
     position: Mapped[int] = mapped_column(server_default="0")
+    image: Mapped[Image | None] = relationship(lazy="joined")
 
 
 class Message(Base):
