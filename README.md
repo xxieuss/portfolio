@@ -53,6 +53,8 @@ uv run python -m app.seed
 uv run uvicorn app.main:app --reload
 ```
 
+`uv run python -m app.create_admin` creates a local account for the admin panel.
+
 Site, http://localhost:5173. It asks the API for its content, so keep both running:
 
 ```bash
@@ -162,6 +164,12 @@ The database of a new server is empty. Fill it once, after the first deploy. The
 
 ```bash
 ssh deploy@portfolio 'cd portfolio && docker compose exec -T api python -m app.seed'
+```
+
+Then create the only account for the admin panel. The command asks for an email and a password. Run it again to change them, this logs out all devices:
+
+```bash
+ssh -t deploy@portfolio 'cd portfolio && docker compose exec api python -m app.create_admin'
 ```
 
 The `deploy` job needs three repository secrets:
