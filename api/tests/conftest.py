@@ -6,6 +6,7 @@ from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session
 
 from app import db
+from app.auth import require_admin
 from app.main import app
 from app.models import Base
 
@@ -35,3 +36,9 @@ def client(session: Session) -> Iterator[TestClient]:
     app.dependency_overrides[db.get_session] = lambda: session
     yield TestClient(app, base_url="https://testserver")
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def admin(client: TestClient) -> TestClient:
+    app.dependency_overrides[require_admin] = lambda: None
+    return client

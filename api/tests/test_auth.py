@@ -1,3 +1,4 @@
+import re
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -32,6 +33,15 @@ def test_login_lets_in(client: TestClient) -> None:
     assert status(client) == 401
     assert log_in(client).status_code == 204
     assert client.get("/api/admin/me").json() == {"email": EMAIL}
+
+
+def test_everything_else_is_closed(client: TestClient) -> None:
+    for path, methods in app.openapi()["paths"].items():
+        if not path.startswith("/api/admin/") or path.endswith(("/login", "/logout")):
+            continue
+        for method in methods:
+            answer = client.request(method, re.sub(r"{\w+}", "1", path))
+            assert answer.status_code == 401, f"{method} {path}"
 
 
 def test_cookie_is_protected(client: TestClient) -> None:
