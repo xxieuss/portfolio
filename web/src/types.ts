@@ -11,7 +11,7 @@ export interface Link {
 }
 
 export interface Label {
-  icon: string
+  icon: string | null
   title: string
 }
 
@@ -43,9 +43,9 @@ export interface Project {
   slug: string
   title: string
   summary: string
-  status: Label
+  status: Label | null
   roles: Label[]
   featured: boolean
-  frame: string
+  frame: string | null
   cover: Image | null
 }

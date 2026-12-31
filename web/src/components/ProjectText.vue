@@ -11,13 +11,15 @@ defineProps<{ project: Project }>()
     <div class="info">
       <h2 class="t-card">{{ project.title }}</h2>
       <p>{{ project.summary }}</p>
-      <p class="status"><AppIcon :name="project.status.icon" />{{ project.status.title }}</p>
+      <p v-if="project.status" class="status">
+        <AppIcon v-if="project.status.icon" :name="project.status.icon" />{{ project.status.title }}
+      </p>
     </div>
     <div class="roles">
       <span>{{ t.projects.role }}</span>
       <ul>
         <li v-for="role in project.roles" :key="role.title">
-          <AppIcon :name="role.icon" />{{ role.title }}
+          <AppIcon v-if="role.icon" :name="role.icon" />{{ role.title }}
         </li>
       </ul>
     </div>
