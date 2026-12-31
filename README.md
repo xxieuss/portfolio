@@ -4,7 +4,7 @@ My personal site, built as a real product: a public page, an admin panel, an API
 
 **Live site: [kondriuk.me](https://kondriuk.me)**
 
-> **Status:** the public site is live. The content API and the admin panel come next.
+> **Status:** the public site is live and takes its content from the API. The admin panel comes next.
 
 ## Why it's more than a static page
 
@@ -53,7 +53,7 @@ uv run python -m app.seed
 uv run uvicorn app.main:app --reload
 ```
 
-Site, http://localhost:5173:
+Site, http://localhost:5173. It asks the API for its content, so keep both running:
 
 ```bash
 cd web

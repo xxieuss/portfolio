@@ -3,9 +3,13 @@ import { computed } from 'vue'
 import { t } from '@/i18n'
 import type { Settings } from '@/types'
 
-const { settings } = defineProps<{ settings: Settings }>()
+const { settings } = defineProps<{ settings?: Settings }>()
 
-const github = computed(() => settings.links.find((link) => link.title === 'GitHub'))
+const github = computed(() => settings?.links.find((link) => link.title === 'GitHub'))
+
+function reload() {
+  window.location.reload()
+}
 </script>
 
 <template>
@@ -28,17 +32,29 @@ const github = computed(() => settings.links.find((link) => link.title === 'GitH
     </div>
 
     <div class="card glass wrap">
-      <div>
-        <div class="who">
-          <h1>{{ settings.profile.name }}</h1>
-          <p>{{ settings.profile.role }}</p>
+      <template v-if="settings">
+        <div>
+          <div class="who">
+            <h1>{{ settings.profile.name }}</h1>
+            <p>{{ settings.profile.role }}</p>
+          </div>
+          <p class="t-card">{{ settings.profile.tagline }}</p>
         </div>
-        <p class="t-card">{{ settings.profile.tagline }}</p>
-      </div>
-      <div class="actions">
-        <a class="btn btn-white" href="#projects">{{ t.hero.work }}</a>
-        <a v-if="github?.url" class="btn btn-line" :href="github.url">{{ github.title }}</a>
-      </div>
+        <div class="actions">
+          <a class="btn btn-white" href="#projects">{{ t.hero.work }}</a>
+          <a v-if="github?.url" class="btn btn-line" :href="github.url">{{ github.title }}</a>
+        </div>
+      </template>
+      <template v-else>
+        <div role="alert">
+          <h1 class="who">{{ t.error.title }}</h1>
+          <p class="t-card">{{ t.error.text }}</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-white" @click="reload">{{ t.error.retry }}</button>
+          <a class="btn btn-line" href="mailto:hello@kondriuk.me">{{ t.error.write }}</a>
+        </div>
+      </template>
     </div>
   </section>
 </template>
