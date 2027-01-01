@@ -147,3 +147,16 @@ def test_deleted_project_leaves_the_site(admin: TestClient, session: Session) ->
     assert admin.delete(f"{PROJECTS}/{project_id}").status_code == 204
     assert admin.get(f"{PROJECTS}/{project_id}").status_code == 404
     assert on_site(admin) == []
+
+
+def test_hidden_project_comes_back_the_same(admin: TestClient, session: Session) -> None:
+    project_id = create(admin, title={"en": "Landing"}, cover=picture(session), tags=["3D"])
+    publish(admin, project_id)
+    before = admin.get("/api/projects").json()
+
+    project = admin.post(f"{PROJECTS}/{project_id}/hide").json()
+    assert (project["is_published"], project["content"]["tags"]) == (False, ["3D"])
+    assert on_site(admin) == []
+
+    publish(admin, project_id)
+    assert admin.get("/api/projects").json() == before

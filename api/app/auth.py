@@ -7,7 +7,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
 from pwdlib import PasswordHash
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
@@ -19,12 +19,13 @@ COOKIE_FLAGS = {"secure": True, "httponly": True, "samesite": "strict"}
 SESSION_LIFETIME = timedelta(days=30)
 ATTEMPTS = 5
 ATTEMPTS_WINDOW = timedelta(minutes=15)
+MIN_PASSWORD = 12
 
 logger = logging.getLogger(__name__)
 passwords = PasswordHash.recommended()
 router = APIRouter(prefix="/api/admin")
 
-SessionToken = Annotated[str | None, Cookie(alias=COOKIE)]
+SessionToken = Annotated[str | None, Cookie(alias=COOKIE, include_in_schema=False)]
 
 
 class Credentials(BaseModel):
@@ -34,6 +35,11 @@ class Credentials(BaseModel):
 
 class Account(BaseModel):
     email: str
+
+
+class PasswordChange(BaseModel):
+    current: str
+    new: str = Field(min_length=MIN_PASSWORD)
 
 
 def digest(token: str) -> str:
@@ -108,3 +114,22 @@ def log_out(response: Response, session: DbSession, token: SessionToken = None) 
 @router.get("/me")
 def get_account(user: Annotated[User, Depends(require_admin)]) -> Account:
     return Account(email=user.email)
+
+
+@router.put("/password", status_code=204)
+def change_password(
+    change: PasswordChange,
+    user: Annotated[User, Depends(require_admin)],
+    request: Request,
+    session: DbSession,
+    token: SessionToken = None,
+) -> None:
+    ip = visitor(request)
+    limit_attempts(session, ip)
+    if not passwords.verify(change.current, user.password_hash):
+        raise HTTPException(status_code=403, detail="The current password is wrong")
+
+    user.password_hash = passwords.hash(change.new)
+    session.execute(delete(LoginAttempt).where(LoginAttempt.ip == ip))
+    session.execute(delete(LoginSession).where(LoginSession.token_hash != digest(token)))
+    session.commit()

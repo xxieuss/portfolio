@@ -33,7 +33,13 @@ def session(engine: Engine) -> Iterator[Session]:
 
 @pytest.fixture
 def client(session: Session) -> Iterator[TestClient]:
-    app.dependency_overrides[db.get_session] = lambda: session
+    def get_session() -> Iterator[Session]:
+        try:
+            yield session
+        finally:
+            session.rollback()
+
+    app.dependency_overrides[db.get_session] = get_session
     yield TestClient(app, base_url="https://testserver")
     app.dependency_overrides.clear()
 

@@ -7,7 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
-from app.admin.schemas import Picture, PictureFile, ProjectContent, ProjectData
+from app.admin.pictures import picture_file, save_alts
+from app.admin.schemas import Picture, ProjectContent, ProjectData
 from app.db import DbSession
 from app.models import Image, Project, ProjectImage, Tag
 
@@ -40,16 +41,14 @@ def project_content(project: Project) -> ProjectContent:
 def project_data(project: Project, session: Session) -> ProjectData:
     content = project_content(project)
     ids = [picture.id for picture in (content.cover, *content.images) if picture]
+    images = session.scalars(select(Image).where(Image.id.in_(ids)))
     return ProjectData(
         id=project.id,
         is_published=project.published_at is not None,
         has_changes=project.draft is not None,
         updated_at=project.updated_at,
         content=content,
-        pictures=[
-            PictureFile(id=image.id, src=image.file, width=image.width, height=image.height)
-            for image in session.scalars(select(Image).where(Image.id.in_(ids)))
-        ],
+        pictures=[picture_file(image) for image in images],
     )
 
 
@@ -85,13 +84,7 @@ def find_tags(names: list[str], session: Session) -> list[Tag]:
 
 
 def set_pictures(project: Project, content: ProjectContent, session: Session) -> None:
-    alts = {picture.id: picture.alt for picture in (content.cover, *content.images)}
-    images = session.scalars(select(Image).where(Image.id.in_(alts))).all()
-    if len(images) < len(alts):
-        raise HTTPException(status_code=409, detail="A picture is missing, add it again")
-    for image in images:
-        image.alt = alts[image.id]
-
+    save_alts([content.cover, *content.images], session)
     project.cover_id = content.cover.id
     session.execute(delete(ProjectImage).where(ProjectImage.project_id == project.id))
     gallery = dict.fromkeys(picture.id for picture in content.images)
@@ -157,6 +150,13 @@ def publish_project(project: FoundProject, session: DbSession) -> ProjectData:
     project.slug = project.slug or make_slug(project, session)
     project.published_at = datetime.now(UTC)
     project.draft = None
+    session.commit()
+    return project_data(project, session)
+
+
+@router.post("/projects/{project_id}/hide")
+def hide_project(project: FoundProject, session: DbSession) -> ProjectData:
+    project.published_at = None
     session.commit()
     return project_data(project, session)
 
