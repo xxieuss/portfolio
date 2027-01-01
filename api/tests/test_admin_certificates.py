@@ -18,7 +18,7 @@ def on_site(admin: TestClient) -> list[str]:
 
 
 def test_certificate_appears_on_the_site(admin: TestClient, session: Session) -> None:
-    image = Image(file="devops.webp", width=1200, height=900)
+    image = Image(file="devops", width=400, height=300)
     session.add(image)
     session.commit()
     content = certificate(
@@ -33,7 +33,13 @@ def test_certificate_appears_on_the_site(admin: TestClient, session: Session) ->
             "issuer": "SoftServe",
             "year": 2026,
             "url": "https://example.com",
-            "image": {"src": "devops.webp", "alt": "Diploma", "width": 1200, "height": 900},
+            "image": {
+                "src": "/api/media/devops-400.webp",
+                "srcset": "/api/media/devops-400.webp 400w",
+                "alt": "Diploma",
+                "width": 400,
+                "height": 300,
+            },
         }
     ]
 

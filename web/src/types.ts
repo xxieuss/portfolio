@@ -1,5 +1,6 @@
 export interface Image {
   src: string | null
+  srcset: string | null
   alt: string
   width: number
   height: number

@@ -57,7 +57,7 @@ def test_project_has_everything_the_site_shows(client: TestClient, session: Sess
             ],
             frame="window",
             home_place=1,
-            images=[Image(file="page.webp", alt={"en": "Page"}, width=1440, height=900)],
+            images=[Image(file="page", alt={"en": "Page"}, width=1440, height=900)],
             client={"en": "Acme"},
             year=2026,
             tools="Vue, Figma",
@@ -79,8 +79,17 @@ def test_project_has_everything_the_site_shows(client: TestClient, session: Sess
             ],
             "featured": True,
             "frame": "window",
-            "cover": {"src": None, "alt": "Cover", "width": 1600, "height": 920},
-            "images": [{"src": "page.webp", "alt": "Page", "width": 1440, "height": 900}],
+            "cover": {"src": None, "srcset": None, "alt": "Cover", "width": 1600, "height": 920},
+            "images": [
+                {
+                    "src": "/api/media/page-1440.webp",
+                    "srcset": "/api/media/page-480.webp 480w, "
+                    "/api/media/page-960.webp 960w, /api/media/page-1440.webp 1440w",
+                    "alt": "Page",
+                    "width": 1440,
+                    "height": 900,
+                }
+            ],
             "client": "Acme",
             "year": 2026,
             "tools": "Vue, Figma",

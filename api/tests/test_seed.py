@@ -9,6 +9,8 @@ def test_site_gets_the_same_content(client: TestClient, session: Session) -> Non
     assert seed(session)
 
     projects = client.get("/api/projects").json()
+    for project in projects:
+        assert project["cover"].pop("srcset") is None
     expected = read("projects.json")
     assert [answer | item for answer, item in zip(projects, expected, strict=True)] == projects
 

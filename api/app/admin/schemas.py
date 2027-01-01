@@ -28,6 +28,7 @@ class Picture(BaseModel):
 class PictureFile(BaseModel):
     id: int
     src: str | None
+    srcset: str | None
     width: int
     height: int
 

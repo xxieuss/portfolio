@@ -1,11 +1,15 @@
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 
 from app import schemas
+from app.config import settings as config
 from app.db import DbSession
 from app.models import Certificate, Image, Project, Setting
+
+PICTURE_CACHE = "public, max-age=31536000, s-maxage=86400, immutable"
 
 router = APIRouter(prefix="/api")
 
@@ -13,7 +17,13 @@ router = APIRouter(prefix="/api")
 def image_data(image: Image | None) -> dict[str, Any] | None:
     if image is None:
         return None
-    return {"src": image.file, "alt": image.alt, "width": image.width, "height": image.height}
+    return {
+        "src": image.src,
+        "srcset": image.srcset,
+        "alt": image.alt,
+        "width": image.width,
+        "height": image.height,
+    }
 
 
 def project_data(project: Project) -> dict[str, Any]:
@@ -74,3 +84,11 @@ def get_certificates(
 def get_settings(session: DbSession, lang: schemas.Language = "en") -> schemas.Settings:
     settings = {row.key: row.value for row in session.scalars(select(Setting))}
     return schemas.Settings.model_validate(settings, context=lang)
+
+
+@router.get("/media/{name}")
+def get_picture(name: str) -> FileResponse:
+    path = config.media_dir / name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="There is no such picture")
+    return FileResponse(path, headers={"Cache-Control": PICTURE_CACHE})
