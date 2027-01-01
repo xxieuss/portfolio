@@ -26,6 +26,8 @@ services:
     environment:
       POSTGRES_HOST: db
       FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - media:/app/media
     depends_on:
       db:
         condition: service_healthy
@@ -52,3 +54,4 @@ services:
 volumes:
   caddy-data:
   db-data:
+  media:

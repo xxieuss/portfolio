@@ -12,6 +12,8 @@ defineProps<{ project: Project }>()
     <img
       v-if="project.cover?.src"
       :src="project.cover.src"
+      :srcset="project.cover.srcset ?? undefined"
+      sizes="(max-width: 760px) 100vw, 960px"
       :alt="project.cover.alt"
       :width="project.cover.width"
       :height="project.cover.height"

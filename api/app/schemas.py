@@ -14,6 +14,7 @@ Text = Annotated[str, BeforeValidator(translate)]
 
 class Image(BaseModel):
     src: str | None
+    srcset: str | None
     alt: Text
     width: int
     height: int

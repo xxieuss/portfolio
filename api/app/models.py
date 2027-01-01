@@ -15,6 +15,8 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+from app.media import widths
+
 Texts = dict[str, str]
 Json = dict[str, Any]
 
@@ -45,6 +47,19 @@ class Image(Base):
     width: Mapped[int]
     height: Mapped[int]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    def address(self, width: int) -> str:
+        return f"/api/media/{self.file}-{width}.webp"
+
+    @property
+    def src(self) -> str | None:
+        return self.address(self.width) if self.file else None
+
+    @property
+    def srcset(self) -> str | None:
+        if not self.file:
+            return None
+        return ", ".join(f"{self.address(width)} {width}w" for width in widths(self.width))
 
 
 class Project(Base):

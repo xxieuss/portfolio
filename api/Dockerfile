@@ -6,7 +6,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
 
 FROM python:3.14-slim
-RUN useradd --system --no-create-home app
+RUN useradd --system --no-create-home app && mkdir -p /app/media && chown app /app/media
 WORKDIR /app
 COPY --from=build /app/.venv .venv
 COPY pyproject.toml ./
