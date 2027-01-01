@@ -1,12 +1,23 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, Field, StringConstraints
 
 from app.schemas import Language
 
 Texts = dict[Language, str]
+
+
+def need_english(texts: Texts) -> Texts:
+    if not texts.get("en", "").strip():
+        raise ValueError("Add the text in English")
+    return texts
+
+
+Title = Annotated[Texts, AfterValidator(need_english)]
 TagName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+WebAddress = Annotated[str, StringConstraints(pattern=r"^https?://\w")]
+AnyAddress = Annotated[str, StringConstraints(pattern=r"^(https?://|mailto:|#)\w")]
 
 
 class Picture(BaseModel):
@@ -52,3 +63,48 @@ class ProjectData(BaseModel):
     updated_at: datetime
     content: ProjectContent
     pictures: list[PictureFile]
+
+
+class CertificateContent(BaseModel):
+    title: Title
+    issuer: str
+    issued_on: date
+    url: WebAddress | None = None
+    image: Picture | None = None
+
+
+class CertificateData(BaseModel):
+    id: int
+    content: CertificateContent
+    picture: PictureFile | None
+
+
+class LinkContent(BaseModel):
+    title: Title
+    url: AnyAddress | None
+
+
+class ChapterContent(BaseModel):
+    title: Title
+    text: Texts
+    now: bool = False
+
+
+class ProfileContent(BaseModel):
+    name: Title
+    role: Texts
+    tagline: Texts
+    path: list[ChapterContent]
+
+
+class SkillContent(BaseModel):
+    icon: str
+    title: Title
+    text: Texts
+    link: LinkContent | None
+
+
+class SettingsContent(BaseModel):
+    profile: ProfileContent
+    skills: list[SkillContent]
+    links: list[LinkContent]

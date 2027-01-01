@@ -9,8 +9,8 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     redoc_url=None,
 )
-app.include_router(public.router)
-app.include_router(auth.router)
+app.include_router(public.router, tags=["site"])
+app.include_router(auth.router, tags=["login"])
 app.include_router(admin.router)
 
 

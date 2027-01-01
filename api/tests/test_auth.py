@@ -114,3 +114,27 @@ def test_database_keeps_only_hashes(client: TestClient, session: Session) -> Non
 
     assert session.scalar(select(User.password_hash)).startswith("$argon2id$")
     assert session.scalar(select(LoginSession.token_hash)) != client.cookies[COOKIE]
+
+
+def change_password(client: TestClient, current: str, new: str) -> int:
+    answer = client.put("/api/admin/password", json={"current": current, "new": new})
+    return answer.status_code
+
+
+def test_changed_password_logs_out_other_devices(client: TestClient) -> None:
+    phone = TestClient(app, base_url="https://testserver")
+    log_in(phone)
+    log_in(client)
+
+    assert change_password(client, PASSWORD, "new long password") == 204
+    assert (status(client), status(phone)) == (200, 401)
+    assert log_in(phone).status_code == 401
+    assert log_in(phone, password="new long password").status_code == 204
+
+
+def test_password_change_needs_the_current_one(client: TestClient) -> None:
+    log_in(client)
+
+    assert change_password(client, PASSWORD, "too short") == 422
+    codes = [change_password(client, "wrong password", "new long password") for _ in range(6)]
+    assert codes == [403] * 5 + [429]

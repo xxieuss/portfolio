@@ -4,11 +4,9 @@ from getpass import getpass
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
-from app.auth import passwords
+from app.auth import MIN_PASSWORD, passwords
 from app.db import engine
 from app.models import User
-
-MIN_LENGTH = 12
 
 
 def create_admin(session: Session, email: str, password: str) -> None:
@@ -20,8 +18,8 @@ def create_admin(session: Session, email: str, password: str) -> None:
 if __name__ == "__main__":
     email = input("Email: ")
     password = getpass("Password: ")
-    if len(password) < MIN_LENGTH:
-        sys.exit(f"The password needs at least {MIN_LENGTH} characters")
+    if len(password) < MIN_PASSWORD:
+        sys.exit(f"The password needs at least {MIN_PASSWORD} characters")
     if getpass("Password again: ") != password:
         sys.exit("The passwords are different")
     with Session(engine) as session:
