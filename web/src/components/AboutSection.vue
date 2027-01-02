@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import PathPlayer from '@/components/PathPlayer.vue'
 import { t } from '@/i18n'
-import type { Chapter } from '@/types'
+import type { Chapter, Image } from '@/types'
 
-defineProps<{ path: Chapter[] }>()
+defineProps<{ avatar: Image | null; path: Chapter[] }>()
 </script>
 
 <template>
@@ -25,7 +25,16 @@ defineProps<{ path: Chapter[] }>()
       <svg class="notch" viewBox="0 0 268.4 101" aria-hidden="true">
         <path d="M0 0h268.4v1A40 40 0 0 0 230 29.6 100 100 0 0 1 38.4 29.6 40 40 0 0 0 0 1z" />
       </svg>
-      <div class="avatar" aria-hidden="true">AK</div>
+      <img
+        v-if="avatar?.src"
+        class="avatar"
+        :src="avatar.src"
+        :srcset="avatar.srcset ?? undefined"
+        sizes="152px"
+        alt=""
+        loading="lazy"
+      />
+      <div v-else class="avatar" aria-hidden="true">AK</div>
     </div>
 
     <PathPlayer :path="path" />
@@ -111,6 +120,11 @@ h2 {
   color: var(--text);
   font: 900 calc(56 * var(--unit)) / 1 var(--head);
   transform: translate(-50%, -50%);
+}
+
+img.avatar {
+  background: none;
+  object-fit: cover;
 }
 
 @media (max-width: 760px) {

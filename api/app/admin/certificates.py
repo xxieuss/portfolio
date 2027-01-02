@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from app.admin.pictures import picture_file, save_alts
+from app.admin.pictures import delete_unused, picture_file, save_alts
 from app.admin.schemas import CertificateContent, CertificateData, Picture
 from app.db import DbSession
 from app.models import Certificate
@@ -83,3 +83,4 @@ def change_certificate(
 def delete_certificate(certificate: FoundCertificate, session: DbSession) -> None:
     session.delete(certificate)
     session.commit()
+    delete_unused(session)

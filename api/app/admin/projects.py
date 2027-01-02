@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
-from app.admin.pictures import picture_file, save_alts
+from app.admin.pictures import delete_unused, picture_file, save_alts
 from app.admin.schemas import Picture, ProjectContent, ProjectData
 from app.db import DbSession
 from app.models import Image, Project, ProjectImage, Tag
@@ -165,6 +165,7 @@ def hide_project(project: FoundProject, session: DbSession) -> ProjectData:
 def delete_project(project: FoundProject, session: DbSession) -> None:
     session.delete(project)
     session.commit()
+    delete_unused(session)
 
 
 @router.get("/tags")

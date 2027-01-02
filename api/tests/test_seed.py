@@ -15,6 +15,7 @@ def test_site_gets_the_same_content(client: TestClient, session: Session) -> Non
     assert [answer | item for answer, item in zip(projects, expected, strict=True)] == projects
 
     settings = read("settings.json")
+    settings["profile"]["avatar"] = None
     for chapter in settings["profile"]["path"]:
         chapter.setdefault("now", False)
     assert client.get("/api/settings").json() == settings

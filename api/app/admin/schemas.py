@@ -95,6 +95,7 @@ class ProfileContent(BaseModel):
     name: Title
     role: Texts
     tagline: Texts
+    avatar: Picture | None
     path: list[ChapterContent]
 
 
@@ -109,3 +110,8 @@ class SettingsContent(BaseModel):
     profile: ProfileContent
     skills: list[SkillContent]
     links: list[LinkContent]
+
+
+class SettingsData(BaseModel):
+    content: SettingsContent
+    avatar: PictureFile | None

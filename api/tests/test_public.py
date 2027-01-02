@@ -123,7 +123,7 @@ def test_certificates(client: TestClient, session: Session) -> None:
 
 def test_settings(client: TestClient, session: Session) -> None:
     empty = {
-        "profile": {"name": "", "role": "", "tagline": "", "path": []},
+        "profile": {"name": "", "role": "", "tagline": "", "avatar": None, "path": []},
         "skills": [],
         "links": [],
     }
@@ -144,6 +144,7 @@ def test_settings(client: TestClient, session: Session) -> None:
             "name": "Anna",
             "role": "",
             "tagline": "",
+            "avatar": None,
             "path": [{"title": "Now", "text": "…", "now": False}],
         },
         "skills": [],

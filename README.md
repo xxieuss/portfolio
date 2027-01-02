@@ -67,6 +67,8 @@ npm run dev
 
 `POST /api/admin/pictures` takes JPG, PNG and WebP up to 10 MB. The API saves every picture as WebP 480, 960 and 1920 pixels wide, and the browser chooses the size it needs. The files are in the `media` volume, or in `api/media/` when the API runs on your machine. The database keeps only their names.
 
+A picture that nothing uses is deleted a day after the upload, when the next one comes.
+
 ### Migrations
 
 The tables are described in `api/app/models.py` and drawn in [docs/database.svg](docs/database.svg). Every change to the models needs an Alembic migration. With the database running, in `api/`:
