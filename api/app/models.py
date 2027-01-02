@@ -170,6 +170,8 @@ class Setting(Base):
     value: Mapped[Any] = mapped_column(JSONB(none_as_null=True), nullable=False)
     image_id: Mapped[int | None] = mapped_column(ForeignKey("images.id"))
 
+    image: Mapped[Image | None] = relationship(lazy="joined")
+
 
 class User(Base):
     __tablename__ = "users"

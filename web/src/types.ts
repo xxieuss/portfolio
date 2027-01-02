@@ -34,6 +34,7 @@ export interface Settings {
     name: string
     role: string
     tagline: string
+    avatar: Image | null
     path: Chapter[]
   }
   skills: Skill[]

@@ -83,6 +83,8 @@ def get_certificates(
 @router.get("/settings")
 def get_settings(session: DbSession, lang: schemas.Language = "en") -> schemas.Settings:
     settings = {row.key: row.value for row in session.scalars(select(Setting))}
+    if profile := session.get(Setting, "profile"):
+        settings["profile"] = profile.value | {"avatar": image_data(profile.image)}
     return schemas.Settings.model_validate(settings, context=lang)
 
 

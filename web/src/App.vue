@@ -33,7 +33,7 @@ onMounted(async () => {
     <SiteMenu />
     <main>
       <HeroSection :settings="settings" />
-      <AboutSection :path="settings.profile.path" />
+      <AboutSection :avatar="settings.profile.avatar" :path="settings.profile.path" />
       <SkillsSection :skills="settings.skills" />
       <ProjectsSection :projects="projects.filter((project) => project.featured)" />
       <ContactSection :links="settings.links" />

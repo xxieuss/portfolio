@@ -52,3 +52,8 @@ def save_picture(source: BinaryIO) -> tuple[str, int, int]:
                 settings.media_dir / f"{file}-{size}.webp", quality=85, icc_profile=profile
             )
     return file, width, height
+
+
+def delete_picture(file: str) -> None:
+    for path in settings.media_dir.glob(f"{file}-*.webp"):
+        path.unlink()

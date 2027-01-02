@@ -1,3 +1,5 @@
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -6,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from httpx2 import Response
 from PIL import ExifTags, Image, ImageCms
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app import models
@@ -34,6 +36,19 @@ def saved(admin: TestClient, content: bytes) -> list[Image.Image]:
     return [Image.open(BytesIO(admin.get(item.split()[0]).content)) for item in addresses]
 
 
+def new_project(admin: TestClient, cover: int, images: Sequence[int] = ()) -> str:
+    project = f"/api/admin/projects/{admin.post('/api/admin/projects').json()['id']}"
+    content = {"cover": {"id": cover}, "images": [{"id": image} for image in images]}
+    admin.put(project, json={"title": {"en": "Landing"}} | content)
+    return project
+
+
+def new_certificate(admin: TestClient, image: int) -> str:
+    content = {"title": {"en": "DevOps"}, "issuer": "SoftServe", "issued_on": "2026-06-01"}
+    answer = admin.post("/api/admin/certificates", json=content | {"image": {"id": image}})
+    return f"/api/admin/certificates/{answer.json()['id']}"
+
+
 def test_site_gets_the_picture_in_three_sizes(admin: TestClient) -> None:
     answer = upload(admin, picture(2400, 1200))
     assert (answer.status_code, answer.json()["width"], answer.json()["height"]) == (201, 1920, 960)
@@ -49,9 +64,7 @@ def test_site_gets_the_picture_in_three_sizes(admin: TestClient) -> None:
 
 def test_uploaded_cover_reaches_the_site(admin: TestClient) -> None:
     cover = upload(admin, picture(300, 200)).json()
-    project = f"/api/admin/projects/{admin.post('/api/admin/projects').json()['id']}"
-    admin.put(project, json={"title": {"en": "Landing"}, "cover": {"id": cover["id"]}})
-    admin.post(f"{project}/publish")
+    admin.post(f"{new_project(admin, cover['id'])}/publish")
 
     assert admin.get("/api/projects").json()[0]["cover"]["src"] == cover["src"]
 
@@ -100,3 +113,37 @@ def test_wrong_file_is_refused(
     assert upload(admin, content).status_code == status
     assert not list(folder.iterdir())
     assert session.scalar(select(models.Image)) is None
+
+
+def make_old(session: Session) -> None:
+    session.execute(update(models.Image).values(created_at=datetime.now(UTC) - timedelta(days=2)))
+    session.commit()
+
+
+def test_only_unused_pictures_are_deleted(
+    admin: TestClient, session: Session, folder: Path
+) -> None:
+    ids = [upload(admin, picture(10, 10)).json()["id"] for _ in range(7)]
+    cover, page, new_cover, new_page, diploma, avatar, _ = ids
+    project = new_project(admin, cover=cover, images=[page])
+    admin.post(f"{project}/publish")
+    admin.put(project, json={"cover": {"id": new_cover}, "images": [{"id": new_page}]})
+    new_certificate(admin, diploma)
+    session.add(models.Setting(key="profile", value={}, image_id=avatar))
+    make_old(session)
+
+    fresh = upload(admin, picture(10, 10)).json()["id"]
+    left = session.scalars(select(models.Image)).all()
+    assert {image.id for image in left} == {*ids[:6], fresh}
+    assert {path.name for path in folder.iterdir()} == {f"{image.file}-10.webp" for image in left}
+
+
+@pytest.mark.parametrize("new_owner", [new_project, new_certificate])
+def test_pictures_leave_with_their_owner(
+    admin: TestClient, session: Session, folder: Path, new_owner: Callable[[TestClient, int], str]
+) -> None:
+    owner = new_owner(admin, upload(admin, picture(2000, 1000)).json()["id"])
+    make_old(session)
+
+    admin.delete(owner)
+    assert not list(folder.iterdir())

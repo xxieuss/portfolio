@@ -65,6 +65,7 @@ class Profile(BaseModel):
     name: Text = ""
     role: Text = ""
     tagline: Text = ""
+    avatar: Image | None = None
     path: list[Chapter] = []
 
 
